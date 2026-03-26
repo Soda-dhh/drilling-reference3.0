@@ -1,0 +1,41 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор гидростатики</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>...</header>
+    <main>
+        <h2>Расчет гидростатического давления</h2>
+        <p>Формула: P = ρ * g * H, где g = 9.81 м/с² (или приближенно 0.00981 МПа/м для воды)</p>
+        <div class="calc-form">
+            <label>Плотность бурового раствора ρ (кг/м³):</label>
+            <input type="number" id="density" placeholder="Например, 1200 (для глинистого р-ра)">
+            
+            <label>Глубина скважины H (м):</label>
+            <input type="number" id="depth" placeholder="Например, 2500">
+            
+            <button onclick="calculatePressure()">Рассчитать давление</button>
+            
+            <h3>Результат:</h3>
+            <div id="result" class="result-box">Давление на забой: --- МПа</div>
+        </div>
+    </main>
+    <script>
+        function calculatePressure() {
+            let rho = document.getElementById('density').value;
+            let h = document.getElementById('depth').value;
+            if(rho > 0 && h > 0) {
+                // Формула: P = (ρ * g * h) / 1e6 для перевода в МПа
+                let pMPa = (rho * 9.81 * h) / 1000000;
+                document.getElementById('result').innerHTML = `Давление на забой: ${pMPa.toFixed(2)} МПа`;
+            } else {
+                document.getElementById('result').innerHTML = "Ошибка: введите корректные значения плотности и глубины.";
+            }
+        }
+    </script>
+</body>
+</html>
